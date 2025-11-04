@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>YourBiz — Grow with Confidence</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- AOS (Scroll Animations) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <!-- Swiper (Carousels) -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --brand:#6c5ce7;
+      --brand-2:#00d4ff;
+      --dark:#0f1220;
+      --muted:#8ea0c2;
+    }
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:#e9edf7; background:radial-gradient(1200px 600px at 80% -10%, #1b2140 0%, transparent 60%), #0b1023;}
+    .navbar{background:rgba(10,14,31,.75)!important; backdrop-filter: blur(10px);}
+    .navbar .nav-link{color:#e6ebff!important}
+    .navbar .nav-link.active{color:var(--brand-2)!important}
+    .btn-brand{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#081021; border:0}
+    .btn-outline-brand{border:1px solid var(--brand-2); color:#e9edf7}
+    .btn-outline-brand:hover{background:var(--brand-2); color:#06101f}
+    .section{padding:80px 0}
+    .badge-soft{background:rgba(108,92,231,.12); color:#cfd5ff; border:1px solid rgba(108,92,231,.35)}
+    .hero{
+      padding-top:110px; padding-bottom:60px;
+      background:
+        radial-gradient(1000px 400px at 20% -10%, rgba(108,92,231,.25) 0%, transparent 60%),
+        radial-gradient(900px 400px at 120% 10%, rgba(0,212,255,.18) 0%, transparent 60%);
+    }
+    .hero h1{font-size:clamp(32px,5vw,56px); line-height:1.1}
+    .text-muted-2{color:var(--muted)}
+    .card{background:#0f1634; border:1px solid #1f2a57}
+    .card:hover{transform:translateY(-2px); transition:.2s}
+    .icon-circle{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1e2550,#151a3a); border:1px solid #263169}
+    .gradient-divider{height:1px; background:linear-gradient(90deg, transparent, rgba(108,92,231,.6), rgba(0,212,255,.6), transparent)}
+    .stat{background:linear-gradient(180deg,#10173a,#0e1430); border:1px solid #202a59}
+    .pricing .card{background:linear-gradient(180deg,#0f1636,#0e1430); border:1px solid #233168}
+    .pricing .price{font-size:40px}
+    .swiper{padding:8px}
+    .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+    .tag{font-size:12px;border:1px solid #2a3a77; color:#b9c8ff; padding:4px 8px; border-radius:999px}
+    .footer{background:#0a0f24; border-top:1px solid #1f2a57}
+    .form-control, .form-select{background:#0b1333; border-color:#24326b; color:#e9edf7}
+    .form-control::placeholder{color:#98a7d0}
+    .back-to-top{
+      position:fixed; right:18px; bottom:18px; z-index:1050; display:none;
+      border-radius:999px; border:1px solid #2a3a77; background:#0d1536; color:#cfe1ff
+    }
+    /* smooth hover links */
+    a{text-decoration:none}
+    a:hover{opacity:.9}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav" class="navbar navbar-expand-lg fixed-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fa-solid fa-bolt fa-lg me-2" style="color:#ffd86b"></i>YourBiz
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-sm ms-lg-3 btn-brand">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="badge badge-soft mb-3">New • AI-powered business suite</span>
+        <h1 class="fw-extrabold">Build, Launch & Grow your business with confidence.</h1>
+        <p class="lead text-muted-2 mt-3">
+          We craft modern websites, apps & growth systems that convert visitors into customers.
+        </p>
+        <div class="d-flex gap-2 mt-4">
+          <a href="#pricing" class="btn btn-brand btn-lg">View Plans</a>
+          <a href="#portfolio" class="btn btn-outline-brand btn-lg">See Work</a>
+        </div>
+        <div class="d-flex gap-4 mt-4 text-muted-2">
+          <span><i class="fa-solid fa-shield-halved me-1 text-success"></i>ISO-ready</span>
+          <span><i class="fa-solid fa-bolt me-1 text-warning"></i>Lightning fast</span>
+          <span><i class="fa-solid fa-star me-1 text-info"></i>4.9/5 rating</span>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <img class="img-fluid rounded-4 border" alt="Dashboard"
+             src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1600&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="gradient-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge badge-soft">What we do</span>
+      <h2 class="mt-2">Services that move the needle</h2>
+      <p class="text-muted-2">From zero to launch — end-to-end solutions.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in">
+        <div class="card h-100 p-3">
+          <div class="icon-circle mb-3"><i class="fa-solid fa-laptop-code"></i></div>
+          <h5>Web Development</h5>
+          <p class="text-muted-2">React/Next.js apps, blazing fast, SEO-friendly.</p>
+          <ul class="text-muted-2 small mb-2">
+            <li>SPA & SSR</li><li>Performance 90+ Lighthouse</li><li>Accessibility</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+        <div class="card h-100 p-3">
+          <div class="icon-circle mb-3"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h5>Mobile Apps</h5>
+          <p class="text-muted-2">Flutter & React Native for iOS/Android.</p>
+          <ul class="text-muted-2 small mb-2"><li>Single codebase</li><li>Native performance</li></ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="card h-100 p-3">
+          <div class="icon-circle mb-3"><i class="fa-solid fa-bullseye"></i></div>
+          <h5>Growth & SEO</h5>
+          <p class="text-muted-2">Content, backlinks, CRO for measurable results.</p>
+          <ul class="text-muted-2 small mb-2"><li>Keyword strategy</li><li>A/B testing</li></ul>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+        <div class="card h-100 p-3">
+          <div class="icon-circle mb-3"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h5>Cloud & DevOps</h5>
+          <p class="text-muted-2">AWS/GCP, CI/CD, autoscaling & observability.</p>
+          <ul class="text-muted-2 small mb-2"><li>Docker & K8s</li><li>24×7 monitoring</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES + STATS -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <img class="img-fluid rounded-4 border"
+             src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop"
+             alt="Team working"/>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <h2>Why choose YourBiz?</h2>
+        <p class="text-muted-2">We blend design, engineering & growth into one focused system.</p>
+        <div class="row g-3">
+          <div class="col-12 d-flex gap-3">
+            <div class="icon-circle"><i class="fa-solid fa-lock"></i></div>
+            <div><h6 class="mb-1">Security by design</h6><p class="mb-0 text-muted-2">OWASP practices, SSO, audits.</p></div>
+          </div>
+          <div class="col-12 d-flex gap-3">
+            <div class="icon-circle"><i class="fa-solid fa-rocket"></i></div>
+            <div><h6 class="mb-1">Performance first</h6><p class="mb-0 text-muted-2">Edge caching, image optimization.</p></div>
+          </div>
+          <div class="col-12 d-flex gap-3">
+            <div class="icon-circle"><i class="fa-solid fa-headset"></i></div>
+            <div><h6 class="mb-1">Human support</h6><p class="mb-0 text-muted-2">SLA-backed, dedicated manager.</p></div>
+          </div>
+        </div>
+        <div class="row g-3 mt-3">
+          <div class="col-md-4">
+            <div class="stat p-3 rounded-4 text-center">
+              <div class="display-6 fw-bold">450+</div>
+              <div class="text-muted-2 small">Projects</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat p-3 rounded-4 text-center">
+              <div class="display-6 fw-bold">98%</div>
+              <div class="text-muted-2 small">Satisfaction</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat p-3 rounded-4 text-center">
+              <div class="display-6 fw-bold">24/7</div>
+              <div class="text-muted-2 small">Support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO (Swiper) -->
+<section id="portfolio" class="section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="badge badge-soft">Case Studies</span>
+      <h2 class="mt-2">Our recent work</h2>
+    </div>
+
+    <div class="swiper" data-aos="fade-up">
+      <div class="swiper-wrapper">
+        <!-- Slide -->
+        <div class="swiper-slide">
+          <div class="card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="SaaS"/>
+            <div class="card-body">
+              <h5>SaaS Dashboard</h5>
+              <p class="text-muted-2">Scaled to 1M users with 99.99% uptime.</p>
+              <span class="tag me-2">Next.js</span><span class="tag">AWS</span>
+            </div>
+          </div>
+        </div>
+        <!-- Slide -->
+        <div class="swiper-slide">
+          <div class="card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1527430253228-e93688616381?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="eCommerce"/>
+            <div class="card-body">
+              <h5>eCommerce Revamp</h5>
+              <p class="text-muted-2">+42% conversion with headless storefront.</p>
+              <span class="tag me-2">React</span><span class="tag">Shopify</span>
+            </div>
+          </div>
+        </div>
+        <!-- Slide -->
+        <div class="swiper-slide">
+          <div class="card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="App"/>
+            <div class="card-body">
+              <h5>Fintech Mobile App</h5>
+              <p class="text-muted-2">Bank-grade security & delightful UX.</p>
+              <span class="tag me-2">Flutter</span><span class="tag">Kubernetes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- arrows -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section pricing">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge badge-soft">Simple pricing</span>
+      <h2 class="mt-2">Plans that scale with you</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="flip-left">
+        <div class="card h-100 p-4">
+          <h5>Starter</h5>
+          <div class="price fw-bold my-2">₹14,999</div>
+          <ul class="text-muted-2">
+            <li>1 Landing page</li><li>Basic SEO</li><li>Email support</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-brand mt-auto">Choose</a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="50">
+        <div class="card h-100 p-4 border border-info">
+          <div class="d-flex align-items-center justify-content-between">
+            <h5>Growth</h5><span class="tag">Popular</span>
+          </div>
+          <div class="price fw-bold my-2">₹49,999</div>
+          <ul class="text-muted-2">
+            <li>5 pages website</li><li>Blog + CMS</li><li>Analytics & SEO</li>
+          </ul>
+          <a href="#contact" class="btn btn-brand mt-auto">Choose</a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="card h-100 p-4">
+          <h5>Enterprise</h5>
+          <div class="price fw-bold my-2">Custom</div>
+          <ul class="text-muted-2">
+            <li>Custom product</li><li>SLAs & SSO</li><li>Dedicated team</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline-brand mt-auto">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-transparent">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="badge badge-soft">Testimonials</span>
+      <h2 class="mt-2">Trusted by teams worldwide</h2>
+    </div>
+    <div class="swiper" data-aos="fade-up">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="card p-4">
+            <div class="d-flex align-items-center gap-3">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="client"/>
+              <div>
+                <strong>Ridhi Kapoor</strong><div class="text-muted-2 small">CMO, FreshCart</div>
+              </div>
+            </div>
+            <p class="mt-3 text-muted-2">“We saw 3x signups in 60 days. Their execution is top-notch.”</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card p-4">
+            <div class="d-flex align-items-center gap-3">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=22" alt="client"/>
+              <div>
+                <strong>Arjun Mehta</strong><div class="text-muted-2 small">Founder, PayZen</div>
+              </div>
+            </div>
+            <p class="mt-3 text-muted-2">“From design to dev to growth — one tight crew. Loved it.”</p>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="card p-4">
+            <div class="d-flex align-items-center gap-3">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=36" alt="client"/>
+              <div>
+                <strong>Sara N.</strong><div class="text-muted-2 small">Ops Lead, Shiply</div>
+              </div>
+            </div>
+            <p class="mt-3 text-muted-2">“Solid performance and great communication.”</p>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="badge badge-soft">Who we are</span>
+      <h2 class="mt-2">Meet the team</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="card p-3 text-center h-100">
+          <img src="n,j.jpg" class="rounded-4 mb-3" >
+          <h6>nisha sharma</h6><div class="text-muted-2 small">Design Lead</div>
+          <div class="mt-2"><a href="#" class="me-2"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="card p-3 text-center h-100">
+          <img class="rounded-4 mb-3" alt="member" src="nisha.jpg">
+          <h6>nisha sharma</h6><div class="text-muted-2 small">Engineering</div>
+          <div class="mt-2"><a href="#" class="me-2"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card p-3 text-center h-100">
+          <img class="rounded-4 mb-3" alt="member" src="not.jpg">
+          <h6>alone vishal sharma</h6><div class="text-muted-2 small">Growth</div>
+          <div class="mt-2"><a href="#" class="me-2"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="badge badge-soft">FAQ</span>
+      <h2 class="mt-2">Common questions</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="accordion" id="faq1">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f1">How fast can we launch?</button></h2>
+            <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faq1">
+              <div class="accordion-body text-muted-2">Typical MVP in 3–6 weeks depending on scope.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f2">Do you offer maintenance?</button></h2>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq1">
+              <div class="accordion-body text-muted-2">Yes — monthly plans with SLAs & on-call.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="accordion" id="faq2">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f3">Which tech stack?</button></h2>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq2">
+              <div class="accordion-body text-muted-2">React/Next, Node/Python, PostgreSQL, AWS/GCP.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#f4">Do you sign NDAs?</button></h2>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faq2">
+              <div class="accordion-body text-muted-2">Absolutely — we’re startup-friendly.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <span class="badge badge-soft">Insights</span>
+        <h2 class="mt-2">Latest articles</h2>
+      </div>
+      <a href="#" class="btn btn-outline-brand">View all</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 overflow-hidden">
+          <img class="card-img-top" src="vishal.png" alt="blog"/>
+          <div class="card-body">
+            <span class="tag">Engineering</span>
+            <h5 class="mt-2">Designing for performance in 2025</h5>
+            <p class="text-muted-2">Real-world checklist to keep your apps fast.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 overflow-hidden">
+          <img class="card-img-top" src="vishnu.jpg" alt="blog"/>
+          <div class="card-body">
+            <span class="tag">Growth</span>
+            <h5 class="mt-2">SEO that actually compounds</h5>
+            <p class="text-muted-2">A framework for sustainable acquisition.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 overflow-hidden">
+          <img class="card-img-top" src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1600&auto=format&fit=crop" alt="blog"/>
+          <div class="card-body">
+            <span class="tag">Product</span>
+            <h5 class="mt-2">From MVP to PMF</h5>
+            <p class="text-muted-2">What to measure, what to ship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2>Let’s talk about your project</h2>
+        <p class="text-muted-2">Fill the form and we’ll get back in 24 hours.</p>
+        <form id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input class="form-control" name="name" placeholder="Your name" required/>
+              <div class="invalid-feedback">Please enter your name</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" type="email" name="email" placeholder="you@example.com" required/>
+              <div class="invalid-feedback">Valid email required</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Project Type</label>
+              <select class="form-select" name="type" required>
+                <option value="">Choose…</option>
+                <option>Website</option>
+                <option>Mobile App</option>
+                <option>eCommerce</option>
+                <option>Other</option>
+              </select>
+              <div class="invalid-feedback">Please select a type</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" name="message" placeholder="Tell us about your goals…" required></textarea>
+              <div class="invalid-feedback">Please add a brief message</div>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-brand" type="submit">Send Message</button>
+              <button class="btn btn-outline-brand" type="reset">Reset</button>
+            </div>
+            <div id="formMsg" class="small mt-2"></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="card p-4">
+          <h5>Visit us</h5>
+          <p class="text-muted-2 mb-1"><i class="fa-solid fa-location-dot me-2"></i>91 Tech Park, Noida</p>
+          <p class="text-muted-2 mb-1"><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+          <p class="text-muted-2"><i class="fa-solid fa-envelope me-2"></i>hello@yourbiz.in</p>
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden border">
+            <iframe src="https://maps.google.com/maps?q=noida&t=&z=13&ie=UTF8&iwloc=&output=embed" title="map"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="card mt-5 p-4">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-6">
+          <h5>Join 10,000+ founders</h5>
+          <p class="text-muted-2 mb-0">Monthly tips & case studies. No spam.</p>
+        </div>
+        <div class="col-lg-6">
+          <form id="newsForm" class="d-flex gap-2" novalidate>
+            <input class="form-control" type="email" name="nemail" placeholder="your@email.com" required/>
+            <button class="btn btn-brand" type="submit">Subscribe</button>
+          </form>
+          <div id="newsMsg" class="small mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer section pt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="mb-3">YourBiz</h5>
+        <p class="text-muted-2">We help startups ship faster with modern design, development & growth.</p>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-outline-brand" href="#"><i class="fab fa-linkedin"></i></a>
+          <a class="btn btn-sm btn-outline-brand" href="#"><i class="fab fa-twitter"></i></a>
+          <a class="btn btn-sm btn-outline-brand" href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h6>Company</h6>
+        <ul class="list-unstyled text-muted-2">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2">
+        <h6>Resources</h6>
+        <ul class="list-unstyled text-muted-2">
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6>Legal</h6>
+        <ul class="list-unstyled text-muted-2">
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+        <div class="text-muted-2 small mt-3">© <span id="year"></span> YourBiz Inc. All rights reserved.</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" class="btn back-to-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // AOS init
+  AOS.init({duration:700, once:true});
+
+  // Swiper init (portfolio & testimonials)
+  document.querySelectorAll('.swiper').forEach(el=>{
+    new Swiper(el, {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      loop: true,
+      pagination: { el: el.querySelector('.swiper-pagination'), clickable:true },
+      navigation: {
+        nextEl: el.querySelector('.swiper-button-next'),
+        prevEl: el.querySelector('.swiper-button-prev'),
+      },
+      breakpoints:{
+        576:{slidesPerView:1.2},
+        768:{slidesPerView:2},
+        1200:{slidesPerView:3}
+      }
+    });
+  });
+
+  // Smooth scroll & active nav link
+  const links = document.querySelectorAll('.navbar .nav-link[href^="#"]');
+  const spy = () => {
+    let pos = window.scrollY + 120;
+    document.querySelectorAll('section, header').forEach(sec=>{
+      if (!sec.id) return;
+      const top = sec.offsetTop, end = top + sec.offsetHeight;
+      const link = document.querySelector(`.nav-link[href="#${sec.id}"]`);
+      if (link) link.classList.toggle('active', pos>=top && pos<end);
+    });
+  };
+  links.forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+  window.addEventListener('scroll', spy); spy();
+
+  // Back to top visibility
+  const back = document.getElementById('backTop');
+  window.addEventListener('scroll', ()=>{
+    back.style.display = window.scrollY > 400 ? 'inline-flex' : 'none';
+  });
+  back.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Sticky navbar shadow
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', ()=>{
+    nav.style.boxShadow = window.scrollY>5 ? '0 8px 20px rgba(0,0,0,.3)' : 'none';
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form (front-end validation + fake submit)
+  const contactForm = document.getElementById('contactForm');
+  contactForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if (!contactForm.checkValidity()){
+      e.stopPropagation();
+      contactForm.classList.add('was-validated');
+      document.getElementById('formMsg').innerHTML = '<span class="text-danger">Please fix the errors above.</span>';
+      return;
+    }
+    // simulate success
+    document.getElementById('formMsg').innerHTML = '<span class="text-success">Thanks! We will reach out soon.</span>';
+    contactForm.reset();
+    contactForm.classList.remove('was-validated');
+  });
+
+  // Newsletter form
+  const newsForm = document.getElementById('newsForm');
+  newsForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const email = newsForm.nemail.value.trim();
+    const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email);
+    const msg = document.getElementById('newsMsg');
+    if (!ok){ msg.innerHTML='<span class="text-danger">Enter a valid email.</span>'; return; }
+    msg.innerHTML = '<span class="text-success">Subscribed! 🎉</span>';
+    newsForm.reset();
+  });
+</script>
+</body>
+</html>
